@@ -1,0 +1,67 @@
+---
+alwaysApply: true
+---
+
+## Nomad List 프로젝트 구조 가이드
+
+이 문서는 워크스페이스의 전반적인 구조와 주요 파일들의 역할을 설명합니다. 파일 링크는 프로젝트 루트 기준 상대 경로입니다.
+
+### 앱 엔트리 및 글로벌 설정
+- Next.js App Router 기반 구조
+- 핵심 파일
+  - [app/layout.tsx](mdc:app/layout.tsx): 전역 레이아웃, 폰트/테마 Provider, 메타 설정
+  - [app/page.tsx](mdc:app/page.tsx): 홈 페이지 엔트리
+  - 전역 스타일: [app/globals.css](mdc:app/globals.css) 및 [styles/globals.css](mdc:styles/globals.css)
+  - Next 설정: [next.config.mjs](mdc:next.config.mjs), 타입 선언: [next-env.d.ts](mdc:next-env.d.ts), TS 설정: [tsconfig.json](mdc:tsconfig.json)
+
+### UI 컴포넌트
+- 공통 컴포넌트: [components/](mdc:components)
+  - 페이지 섹션: [components/hero-section.tsx](mdc:components/hero-section.tsx), [components/footer.tsx](mdc:components/footer.tsx)
+  - 기능성: [components/continent-filter.tsx](mdc:components/continent-filter.tsx), [components/city-grid.tsx](mdc:components/city-grid.tsx)
+  - 테마: [components/theme-provider.tsx](mdc:components/theme-provider.tsx)
+- UI 프리미티브: [components/ui/](mdc:components/ui)
+  - 버튼/카드/다이얼로그 등 재사용 가능한 컴포넌트 모음
+  - 예: [components/ui/button.tsx](mdc:components/ui/button.tsx), [components/ui/card.tsx](mdc:components/ui/card.tsx), [components/ui/dialog.tsx](mdc:components/ui/dialog.tsx)
+
+### 데이터 및 에셋
+- 정적 데이터: [data/cities.json](mdc:data/cities.json)
+  - 도시 목록과 메타 정보. 그리드/필터 컴포넌트의 데이터 소스
+- 퍼블릭 에셋: [public/](mdc:public)
+  - 도시 이미지: [public/city/](mdc:public/city)
+  - 플레이스홀더: [public/placeholder.jpg](mdc:public/placeholder.jpg), [public/placeholder.svg](mdc:public/placeholder.svg)
+- 이미지 다운로드 스크립트: [scripts/download-city-images.mjs](mdc:scripts/download-city-images.mjs)
+
+### 훅과 유틸리티
+- 훅: [hooks/](mdc:hooks)
+  - 반응형/디바이스: [hooks/use-mobile.ts](mdc:hooks/use-mobile.ts)
+  - 토스트: [hooks/use-toast.ts](mdc:hooks/use-toast.ts)
+- 유틸: [lib/utils.ts](mdc:lib/utils.ts)
+
+### 스타일
+- 전역 스타일: [styles/globals.css](mdc:styles/globals.css)
+- PostCSS 설정: [postcss.config.mjs](mdc:postcss.config.mjs)
+
+### 패키지 및 스크립트
+- 패키지 매니저: pnpm
+  - 루트 설정: [package.json](mdc:package.json), 락파일: [pnpm-lock.yaml](mdc:pnpm-lock.yaml)
+
+### 개발 가이드
+- 페이지는 App Router 하위의 [app/](mdc:app) 디렉토리에 배치합니다.
+- 재사용 가능한 UI는 [components/ui/](mdc:components/ui) 프리미티브를 우선 사용하고, 페이지/섹션 레벨 컴포넌트는 [components/](mdc:components)에 둡니다.
+- 정적 데이터는 [data/](mdc:data)에, 이미지/아이콘은 [public/](mdc:public)에 둡니다.
+- 공통 로직은 [hooks/](mdc:hooks) 또는 [lib/](mdc:lib)에 배치합니다.
+
+### 빠른 인덱스
+- 앱: [app/](mdc:app)
+- 컴포넌트: [components/](mdc:components), [components/ui/](mdc:components/ui)
+- 데이터: [data/](mdc:data)
+- 훅: [hooks/](mdc:hooks)
+- 유틸: [lib/](mdc:lib)
+- 정적 에셋: [public/](mdc:public)
+- 스크립트: [scripts/](mdc:scripts)
+- 스타일: [styles/](mdc:styles)
+- 설정: [next.config.mjs](mdc:next.config.mjs), [tsconfig.json](mdc:tsconfig.json), [postcss.config.mjs](mdc:postcss.config.mjs)
+
+### 비고
+- 컴포넌트/훅은 TypeScript 기반이며, 명시적 Props 타입 사용을 권장합니다.
+- UI 프리미티브는 프로젝트 컨벤션(파일/컴포넌트 명명, Props 네이밍)을 따릅니다.

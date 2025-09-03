@@ -1,0 +1,404 @@
+{
+  "cities": [
+    {
+      "id": 1,
+      "name": "Bangkok",
+      "country": "Thailand",
+      "continent": "Asia",
+      "rank": 1,
+      "cost_per_month": 1506,
+      "internet_speed": 25,
+      "overall_rating": 4.55,
+      "temperature": 31,
+      "image_url": "/city/bangkok.jpeg",
+      "coordinates": [
+        13.7566968,
+        100.5019493
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Mexico City",
+      "country": "Mexico",
+      "continent": "Latin America",
+      "rank": 2,
+      "cost_per_month": 1200,
+      "internet_speed": 30,
+      "overall_rating": 4.42,
+      "temperature": 22,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        19.4326077,
+        -99.133208
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Lisbon",
+      "country": "Portugal",
+      "continent": "Europe",
+      "rank": 3,
+      "cost_per_month": 1800,
+      "internet_speed": 45,
+      "overall_rating": 4.38,
+      "temperature": 18,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        38.7222524,
+        -9.1393366
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Buenos Aires",
+      "country": "Argentina",
+      "continent": "Latin America",
+      "rank": 4,
+      "cost_per_month": 950,
+      "internet_speed": 28,
+      "overall_rating": 4.35,
+      "temperature": 16,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        -34.6118,
+        -58.396
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Kuala Lumpur",
+      "country": "Malaysia",
+      "continent": "Asia",
+      "rank": 5,
+      "cost_per_month": 1100,
+      "internet_speed": 35,
+      "overall_rating": 4.32,
+      "temperature": 29,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        3.139,
+        101.6869
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Prague",
+      "country": "Czech Republic",
+      "continent": "Europe",
+      "rank": 6,
+      "cost_per_month": 1400,
+      "internet_speed": 40,
+      "overall_rating": 4.3,
+      "temperature": 12,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        50.0755,
+        14.4378
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Berlin",
+      "country": "Germany",
+      "continent": "Europe",
+      "rank": 7,
+      "cost_per_month": 1900,
+      "internet_speed": 50,
+      "overall_rating": 4.28,
+      "temperature": 10,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        52.52,
+        13.405
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "continent": "Asia",
+      "rank": 8,
+      "cost_per_month": 800,
+      "internet_speed": 22,
+      "overall_rating": 4.25,
+      "temperature": 28,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        10.8231,
+        106.6297
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Barcelona",
+      "country": "Spain",
+      "continent": "Europe",
+      "rank": 9,
+      "cost_per_month": 2100,
+      "internet_speed": 42,
+      "overall_rating": 4.22,
+      "temperature": 19,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        41.3851,
+        2.1734
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Medellín",
+      "country": "Colombia",
+      "continent": "Latin America",
+      "rank": 10,
+      "cost_per_month": 900,
+      "internet_speed": 25,
+      "overall_rating": 4.2,
+      "temperature": 24,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        6.2442,
+        -75.5812
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Bali",
+      "country": "Indonesia",
+      "continent": "Asia",
+      "rank": 11,
+      "cost_per_month": 1000,
+      "internet_speed": 20,
+      "overall_rating": 4.18,
+      "temperature": 27,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        -8.3405,
+        115.092
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Cape Town",
+      "country": "South Africa",
+      "continent": "Africa",
+      "rank": 12,
+      "cost_per_month": 1300,
+      "internet_speed": 32,
+      "overall_rating": 4.15,
+      "temperature": 20,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        -33.9249,
+        18.4241
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Dubai",
+      "country": "UAE",
+      "continent": "Middle East",
+      "rank": 13,
+      "cost_per_month": 2500,
+      "internet_speed": 60,
+      "overall_rating": 4.12,
+      "temperature": 35,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        25.2048,
+        55.2708
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Austin",
+      "country": "USA",
+      "continent": "North America",
+      "rank": 14,
+      "cost_per_month": 2800,
+      "internet_speed": 55,
+      "overall_rating": 4.1,
+      "temperature": 25,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        30.2672,
+        -97.7431
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Amsterdam",
+      "country": "Netherlands",
+      "continent": "Europe",
+      "rank": 15,
+      "cost_per_month": 2200,
+      "internet_speed": 48,
+      "overall_rating": 4.08,
+      "temperature": 11,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        52.3676,
+        4.9041
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Tokyo",
+      "country": "Japan",
+      "continent": "Asia",
+      "rank": 16,
+      "cost_per_month": 2600,
+      "internet_speed": 65,
+      "overall_rating": 4.05,
+      "temperature": 15,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        35.6762,
+        139.6503
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Montreal",
+      "country": "Canada",
+      "continent": "North America",
+      "rank": 17,
+      "cost_per_month": 1800,
+      "internet_speed": 45,
+      "overall_rating": 4.02,
+      "temperature": 8,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        45.5017,
+        -73.5673
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Tel Aviv",
+      "country": "Israel",
+      "continent": "Middle East",
+      "rank": 18,
+      "cost_per_month": 2400,
+      "internet_speed": 52,
+      "overall_rating": 4.0,
+      "temperature": 22,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        32.0853,
+        34.7818
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Sydney",
+      "country": "Australia",
+      "continent": "Oceania",
+      "rank": 19,
+      "cost_per_month": 3200,
+      "internet_speed": 50,
+      "overall_rating": 3.98,
+      "temperature": 21,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        -33.8688,
+        151.2093
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Lima",
+      "country": "Peru",
+      "continent": "Latin America",
+      "rank": 20,
+      "cost_per_month": 1100,
+      "internet_speed": 28,
+      "overall_rating": 3.95,
+      "temperature": 19,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        -12.0464,
+        -77.0428
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Warsaw",
+      "country": "Poland",
+      "continent": "Europe",
+      "rank": 21,
+      "cost_per_month": 1300,
+      "internet_speed": 38,
+      "overall_rating": 3.92,
+      "temperature": 9,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        52.2297,
+        21.0122
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Singapore",
+      "country": "Singapore",
+      "continent": "Asia",
+      "rank": 22,
+      "cost_per_month": 3000,
+      "internet_speed": 70,
+      "overall_rating": 3.9,
+      "temperature": 30,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        1.3521,
+        103.8198
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Istanbul",
+      "country": "Turkey",
+      "continent": "Europe",
+      "rank": 23,
+      "cost_per_month": 1200,
+      "internet_speed": 35,
+      "overall_rating": 3.88,
+      "temperature": 16,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        41.0082,
+        28.9784
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Auckland",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "rank": 24,
+      "cost_per_month": 2800,
+      "internet_speed": 45,
+      "overall_rating": 3.85,
+      "temperature": 17,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        -36.8485,
+        174.7633
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Lagos",
+      "country": "Nigeria",
+      "continent": "Africa",
+      "rank": 25,
+      "cost_per_month": 800,
+      "internet_speed": 18,
+      "overall_rating": 3.82,
+      "temperature": 28,
+      "image_url": "/placeholder.svg?height=300&width=400",
+      "coordinates": [
+        6.5244,
+        3.3792
+      ]
+    }
+  ]
+}

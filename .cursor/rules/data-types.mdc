@@ -1,0 +1,83 @@
+---
+alwaysApply: true
+---
+## 데이터 타입 룰 가이드 (TypeScript)
+
+이 문서는 프로젝트 전반에 일관된 타입 사용을 위한 규칙을 정의합니다. 대상: `*.ts`, `*.tsx`.
+
+### 기본 원칙
+- 명시적 타입 우선: 공개 API/컴포넌트 Props/훅 반환값에는 항상 명시적 타입을 작성합니다.
+- 넓은 any 금지: `any`는 사용하지 않습니다. 필요 시 `unknown`과 좁히기를 사용합니다.
+- 최소 nullability: 필요한 곳에만 `| null`/`| undefined`를 허용합니다.
+- 리터럴 유니온 선호: 가능하면 `enum` 대신 문자열 리터럴 유니온을 사용합니다.
+- 읽기 쉬운 네이밍: 타입/인터페이스는 PascalCase, 제네릭은 의미 있는 한 글자+설명(`TItem` 등) 사용.
+
+### 공통 도메인 타입
+- 도시 데이터 소스: [data/cities.json](mdc:data/cities.json)
+- 권장 스키마 예시:
+```ts
+export type Continent = 'asia' | 'europe' | 'north-america' | 'south-america' | 'africa' | 'oceania' | 'antarctica';
+
+export interface City {
+  id: string;              // slug 또는 고유 식별자
+  name: string;            // 표시 이름
+  country: string;         // 국가명
+  continent: Continent;    // 대륙
+  image?: string;          // public/city 경로 (옵셔널)
+  score?: number;          // 종합 점수 (0-100)
+  costIndex?: number;      // 비용 지수
+  internetMbps?: number;   // 평균 다운로드 속도
+  temperatures?: {
+    celsiusAvg?: number;   // 연평균
+    celsiusNow?: number;   // 현재/대표값
+  };
+  tags?: string[];         // 특징 태그
+}
+```
+- JSON 로드 시 파셜 안전성: 정적 JSON 형태가 변할 수 있으므로 최초 파싱 시 `Partial<City>` 또는 런타임 좁히기 사용을 고려합니다.
+
+### 컴포넌트/훅 타입
+- 컴포넌트 Props:
+```ts
+interface CityGridProps {
+  cities: City[];
+  continentFilter?: Continent | 'all';
+}
+
+export function CityGrid({ cities, continentFilter = 'all' }: CityGridProps) { /* ... */ }
+```
+- 이벤트 핸들러는 구체 이벤트 타입 사용(`React.MouseEvent<HTMLButtonElement>` 등).
+- 훅 반환 타입은 명시:
+```ts
+interface UseMobileResult { isMobile: boolean; breakpoint: number; }
+export function useMobile(): UseMobileResult { /* ... */ }
+```
+
+### 유틸/도메인 로직
+- 순수 함수는 입력/출력 타입을 명확히:
+```ts
+export function filterCitiesByContinent(cities: City[], continent: Continent | 'all'): City[] { /* ... */ }
+```
+- 숫자 단위 표기: 퍼센트/지수 등은 주석으로 단위를 붙이고, 필요시 branded type으로 구분 고려.
+
+### 이미지/경로 타입
+- 이미지 경로는 `string`이지만, 내부 사용 시 `as const` 집합을 통해 자동 완성 개선을 고려합니다.
+- 존재하지 않는 이미지 대비 기본값 경로(`public/placeholder.jpg`)를 사용하는 가드 로직에서 반환 타입을 `string`으로 고정.
+
+### 에러 처리 타입
+- 반환 타입에 `Result` 패턴 권장:
+```ts
+export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
+```
+
+### 컴파일/린트
+- `tsconfig.json`의 설정을 준수하며, 타입 에러를 `// @ts-ignore`로 숨기지 않습니다.
+- 필요 시 좁히기 구문(`if (x != null) { ... }`) 또는 사용자 정의 type guard를 사용합니다.
+
+### 파일 간 재사용
+- 공용 타입은 `types/` 디렉토리 또는 `lib/` 하위 `types.ts`에 모아 export 합니다. 소수만 필요 시 로컬 파일에 한정.
+
+### 링크
+- 데이터: [data/cities.json](mdc:data/cities.json)
+- UI 예시: [components/city-grid.tsx](mdc:components/city-grid.tsx), [components/continent-filter.tsx](mdc:components/continent-filter.tsx)
+- 유틸: [lib/utils.ts](mdc:lib/utils.ts)
